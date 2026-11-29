@@ -81,7 +81,7 @@ let
         pavucontrol # PulseAudio Volume Controls
         prismlauncher # Alternative Minecraft launcher
         qFlipper
-        sidequest # Unoffical Oculus VR headset manager
+        #sidequest # Unoffical Oculus VR headset manager (disabled due to outdated Electron: https://github.com/NixOS/nixpkgs/issues/559231)
         speedcrunch # Neat calculator
         telegram-desktop
         thunderbird

@@ -16,8 +16,8 @@ let
     { "applications:org.kde.kate.desktop" = sets.desktopApplications.enable; }
     { "applications:discord.desktop" = sets.desktopApplications.enable; }
     { "applications:steam.desktop" = nixosConfig.programs.steam.enable; }
-    { "applications:org.telegram.desktop.desktop" = sets.desktopApplications.enable; }
-    { "applications:obsidian.desktop" = sets.desktopApplications.enable; }
+    { "applications:org.telegram.desktop.desktop" = sets.desktopApplications.enable; } # note: double extension is not a mistake
+    { "applications:md.obsidian.Obsidian.desktop" = sets.desktopApplications.enable; }
   ];
 
   # List of installed app IDs
