@@ -18,8 +18,10 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
     # For 'connor' host
+    nixpkgs-droid.url = "github:nixos/nixpkgs?ref=8ce73368d1efd4d657e9064d29b144a52046b4e8";
     nix-on-droid = {
       url = "github:nix-community/nix-on-droid/master";
+      inputs.nixpkgs.follows = "nixpkgs-droid";
       inputs.home-manager.follows = "home-manager";
     };
   };
@@ -52,9 +54,9 @@
 
       nixOnDroidConfigurations = {
         connor = inputs.nix-on-droid.lib.nixOnDroidConfiguration {
-           pkgs = import inputs.nixpkgs { system = "aarch64-linux"; };
+           pkgs = import inputs.nixpkgs-droid { system = "aarch64-linux"; };
            extraSpecialArgs = {
-             inherit customLib;
+             customLib = import ./lib {lib=inputs.nixpkgs-droid.lib;};
            };
            # I have attempted to include ./common for connor host but it just isn't happening. This makes sense; it's not a NixOS system.
            # I did at least manage to get its tweaked version of home-manager working for most user preferences. (the home.nix config import is in non-nixos/connor/configuration.nix)
