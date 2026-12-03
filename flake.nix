@@ -18,11 +18,16 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
     # For 'connor' host
-    nixpkgs-droid.url = "github:nixos/nixpkgs?ref=8ce73368d1efd4d657e9064d29b144a52046b4e8";
+    # Note: 26.11 gives an error during activation, so use this old version until it's fixed
+    nixpkgs-droid.url = "github:nixos/nixpkgs/nixos-26.05";
+    home-manager-droid = {
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-droid";
+    };
     nix-on-droid = {
       url = "github:nix-community/nix-on-droid/master";
       inputs.nixpkgs.follows = "nixpkgs-droid";
-      inputs.home-manager.follows = "home-manager";
+      inputs.home-manager.follows = "home-manager-droid";
     };
   };
 
