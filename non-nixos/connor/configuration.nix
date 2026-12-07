@@ -20,6 +20,8 @@ in {
   # Backup etc files instead of failing to activate generation if a file already exists in /etc
   environment.etcBackupExtension = ".bak";
 
+  nix.package = pkgs.nixVersions.nix_2_34;
+
   # Set nix channel to locked version
   #nix.nixPath = [ "nixpkgs=${pkgs.outPath}" ];
   nix.nixPath = [ "nixpkgs=flake:nixpkgs" ];

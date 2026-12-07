@@ -15,19 +15,13 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+    nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
 
     # For 'connor' host
-    # Note: 26.11 gives an error during activation, so use this old version until it's fixed
-    nixpkgs-droid.url = "github:nixos/nixpkgs/nixos-26.05";
-    home-manager-droid = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs-droid";
-    };
     nix-on-droid = {
       url = "github:nix-community/nix-on-droid/master";
-      inputs.nixpkgs.follows = "nixpkgs-droid";
-      inputs.home-manager.follows = "home-manager-droid";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
   };
 
@@ -59,9 +53,9 @@
 
       nixOnDroidConfigurations = {
         connor = inputs.nix-on-droid.lib.nixOnDroidConfiguration {
-           pkgs = import inputs.nixpkgs-droid { system = "aarch64-linux"; };
+           pkgs = import nixpkgs { system = "aarch64-linux"; };
            extraSpecialArgs = {
-             customLib = import ./lib {lib=inputs.nixpkgs-droid.lib;};
+             customLib = import ./lib {inherit lib;};
            };
            # I have attempted to include ./common for connor host but it just isn't happening. This makes sense; it's not a NixOS system.
            # I did at least manage to get its tweaked version of home-manager working for most user preferences. (the home.nix config import is in non-nixos/connor/configuration.nix)
