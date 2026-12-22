@@ -6,4 +6,4 @@ if [ "$USER" == "nix-on-droid" ]; then
   exit 1
 fi
 
-nix run github:bluskript/nix-inspect
+nix run nixpkgs#nix-inspect
