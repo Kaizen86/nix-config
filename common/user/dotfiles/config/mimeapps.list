@@ -9,6 +9,7 @@ x-scheme-handler/sidequest=SideQuest.desktop
 x-scheme-handler/tg=org.telegram.desktop.desktop
 x-scheme-handler/tonsite=org.telegram.desktop.desktop
 x-scheme-handler/obsidian=obsidian.desktop;md.Obsidian.desktop;
+x-scheme-handler/discord-455712169795780630=discord-455712169795780630.desktop;
 
 [Default Applications]
 audio/flac=umpv.desktop
@@ -28,6 +29,7 @@ x-scheme-handler/http=firefox.desktop
 x-scheme-handler/https=firefox.desktop
 x-scheme-handler/unknown=firefox.desktop
 x-scheme-handler/obsidian=obsidian.desktop
+x-scheme-handler/discord-455712169795780630=discord-455712169795780630.desktop
 
 [Removed Associations]
 
