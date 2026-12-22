@@ -81,12 +81,12 @@ let
         openscad # Funny code-based 3D design tool (thanks Steve <3)
         pavucontrol # PulseAudio Volume Controls
         prismlauncher # Alternative Minecraft launcher
+        qbittorrent
         qFlipper
         #sidequest # Unoffical Oculus VR headset manager (disabled due to outdated Electron: https://github.com/NixOS/nixpkgs/issues/559231)
         speedcrunch # Neat calculator
         telegram-desktop
         thunderbird
-        transmission_4-qt
         #vice # Commodore retro-computer emulator
         #virtualbox # TODO Needs its own module
         vlc
