@@ -53,6 +53,7 @@ let
         audacity
         bitwarden-desktop
         pkgsRocm.blender # Enable HIP (AMD GPU) support
+        calibre
         cool-retro-term
         deja-dup
         discord
