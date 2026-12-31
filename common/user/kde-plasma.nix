@@ -12,7 +12,9 @@ let
     # https://discuss.kde.org/t/any-documentation-for-preferred-uri-schema/30689/5
     #{ "preferred://terminal" = true; }
     { "applications:org.kde.konsole.desktop" = true; }
-    { "preferred://browser" = true; }
+    # TODO Investigate why this stopped working
+    #{ "preferred://browser" = true; }
+    { "applications:firefox.desktop" = sets.desktopApplications.enable; }
     { "applications:org.kde.kate.desktop" = sets.desktopApplications.enable; }
     { "applications:discord.desktop" = sets.desktopApplications.enable; }
     { "applications:steam.desktop" = nixosConfig.programs.steam.enable; }
