@@ -47,6 +47,9 @@ in {
     })
 
     {
+      # Enable weekly automatic updates
+      services.flatpak.update.auto.enable = true;
+
       # I would also like these enabled by default.
       programs.flatpaks = with lib; {
         surfshark.enable = true;
